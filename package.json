@@ -1,0 +1,24 @@
+{
+  "name": "@harness/ccm-plugin",
+  "version": "1.0.0",
+  "description": "Harness CCM plugin for Headlamp - Workload Distribution, Karpenter, and Cloud Cost Management",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "headlamp-plugin start",
+    "build": "headlamp-plugin build",
+    "lint": "headlamp-plugin lint"
+  },
+  "keywords": [
+    "headlamp",
+    "headlamp-plugin",
+    "harness",
+    "ccm",
+    "cloud-cost-management",
+    "karpenter",
+    "workload-distribution",
+    "kubernetes"
+  ],
+  "devDependencies": {
+    "@kinvolk/headlamp-plugin": "^0.13.0"
+  }
+}

@@ -1,0 +1,73 @@
+name: Release Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Build plugin
+      run: npm run build
+    
+    - name: Create release package
+      run: |
+        mkdir -p release
+        tar -czf release/harness-ccm-plugin-${{ github.ref_name }}.tar.gz \
+          dist/ \
+          package.json \
+          README.md \
+          LICENSE
+        
+        zip -r release/harness-ccm-plugin-${{ github.ref_name }}.zip \
+          dist/ \
+          package.json \
+          README.md \
+          LICENSE
+    
+    - name: Create GitHub Release
+      uses: softprops/action-gh-release@v1
+      with:
+        files: |
+          release/harness-ccm-plugin-${{ github.ref_name }}.tar.gz
+          release/harness-ccm-plugin-${{ github.ref_name }}.zip
+        body: |
+          ## Harness CCM Plugin ${{ github.ref_name }}
+          
+          ### Installation
+          
+          **For Kubernetes:**
+          ```bash
+          wget https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/harness-ccm-plugin-${{ github.ref_name }}.tar.gz
+          tar -xzf harness-ccm-plugin-${{ github.ref_name }}.tar.gz
+          kubectl create configmap harness-ccm-plugin \
+            --from-file=main.js=dist/main.js \
+            --from-file=package.json=package.json \
+            -n kube-system
+          ```
+          
+          **For Desktop Headlamp:**
+          ```bash
+          wget https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/harness-ccm-plugin-${{ github.ref_name }}.tar.gz
+          tar -xzf harness-ccm-plugin-${{ github.ref_name }}.tar.gz -C ~/.headlamp/plugins/
+          ```
+          
+          See [README.md](README.md) for full installation instructions.
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
