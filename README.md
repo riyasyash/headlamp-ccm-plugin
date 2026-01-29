@@ -116,6 +116,17 @@ tar -xzf harness-ccm-plugin-v1.0.0.tar.gz -C ~/.headlamp/plugins/
 # Restart Headlamp Desktop
 ```
 
+**macOS Users:** Headlamp Desktop uses a different plugins directory:
+
+```bash
+# macOS: Extract and setup for Desktop Headlamp
+mkdir -p ~/Library/Application\ Support/Headlamp/user-plugins/harness-ccm-plugin
+tar -xzf harness-ccm-plugin-v1.0.0.tar.gz -C /tmp/
+cp /tmp/dist/main.js ~/Library/Application\ Support/Headlamp/user-plugins/harness-ccm-plugin/
+cp /tmp/package.json ~/Library/Application\ Support/Headlamp/user-plugins/harness-ccm-plugin/
+sed -i '' 's|"main": "dist/main.js"|"main": "main.js"|' ~/Library/Application\ Support/Headlamp/user-plugins/harness-ccm-plugin/package.json
+```
+
 ## 🚀 Usage
 
 1. **Open Headlamp** - Access your Headlamp UI (e.g., http://localhost:8080)
